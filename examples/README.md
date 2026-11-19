@@ -9,5 +9,13 @@ This example only requires the class `Equations`.
 
 ### plan3.py
 
-How to manage a design study with plan_d_exp
+How to manage a design study with plan_d_exp. This example deals with 12 variables.
+It shows how to identify variables with the most influence.
+It deals with Plan and Equations classes.
+
+### plan4.py
+
+How to manage a design study with plan_d_exp. This example deals with 48 variables.
+This plan divide the study in 4. Each one deal with 12 variables (as plan3.py).
+It deals with Plan and Equations classes.
 
