@@ -1324,7 +1324,7 @@ ne contient pas suffisamment de colonnes: {len(col)-1} au lieu de {len(desi_col)
             M.extend(E1.generate_line(e))
 
         M1 = np.array(M).reshape(len(self.Equations_table), len(E1.col_names))
-        a, residuals, rank, eign = lstsq(M1, b)
+        a, residuals, rank, eign = lstsq(M1, b, rcond=None)
         max_diff = np.max(M1 @ a - b)
         min_diff = np.min(M1 @ a - b)
 
@@ -1495,9 +1495,8 @@ le rang de la matrice est: {rank}"""
             if all(np.isclose(difference, zer)):
                 ret.append((var, val0))
         if len(ret) != 0:
-            logger.info(
-                f"les variables constantes dans les équations sont:\n{'\n'.join((f"{a[0]}: {a[1]}" for a in ret))}"
-            )
+            msg = "\n".join((f"{a[0]}: {a[1]}" for a in ret))
+            logger.info(f"les variables constantes dans les équations sont:\n{msg}")
         return ret
 
     def write_minmax_plan(
