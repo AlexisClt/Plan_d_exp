@@ -1495,9 +1495,8 @@ le rang de la matrice est: {rank}"""
             if all(np.isclose(difference, zer)):
                 ret.append((var, val0))
         if len(ret) != 0:
-            logger.info(
-                f"les variables constantes dans les équations sont:\n{'\n'.join((f"{a[0]}: {a[1]}" for a in ret))}"
-            )
+            msg = "\n".join((f"{a[0]}: {a[1]}" for a in ret))
+            logger.info(f"les variables constantes dans les équations sont:\n{msg}")
         return ret
 
     def write_minmax_plan(
