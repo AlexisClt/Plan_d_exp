@@ -21,7 +21,7 @@ M = np.array(matrix).reshape(4, len(E2.col_names))
 
 b = np.ones((4, 1))
 
-a, residuals, rank, eign = lstsq(M, b)
+a, residuals, rank, eign = lstsq(M, b, rcond=None)
 
 print("Error interpolating example with 2 factors at second order :")
 print(np.sqrt(np.sum(np.pow((M @ a - b), 2))))
@@ -42,7 +42,7 @@ M = np.array(matrix).reshape(4, len(E3.col_names))
 
 b = np.ones((4, 1))
 
-a, residuals, rank, eign = lstsq(M, b)
+a, residuals, rank, eign = lstsq(M, b, rcond=None)
 
 print("Error interpolating example with 3 factors at third order :")
 print(np.sqrt(np.sum(np.pow((M @ a - b), 2))))

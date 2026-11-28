@@ -1324,7 +1324,7 @@ ne contient pas suffisamment de colonnes: {len(col)-1} au lieu de {len(desi_col)
             M.extend(E1.generate_line(e))
 
         M1 = np.array(M).reshape(len(self.Equations_table), len(E1.col_names))
-        a, residuals, rank, eign = lstsq(M1, b)
+        a, residuals, rank, eign = lstsq(M1, b, rcond=None)
         max_diff = np.max(M1 @ a - b)
         min_diff = np.min(M1 @ a - b)
 
